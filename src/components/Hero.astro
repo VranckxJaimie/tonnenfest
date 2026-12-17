@@ -1,0 +1,214 @@
+---
+import { Image, Picture } from 'astro:assets';
+import logo from '../assets/logos/tonnenfest-logo.png';
+import tent from '../assets/photos/tent.jpg';
+import { event } from '../data/site';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="top" class="hero">
+  <Picture
+    src={tent}
+    alt=""
+    formats={['avif', 'webp']}
+    widths={[640, 828, 1080]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="backdrop"
+  />
+  <div class="bunting" aria-hidden="true"></div>
+  <div class="wrap content">
+    <div class="logo">
+      <Image
+        src={logo}
+        alt="TonnenFest – Kinrooi–Maaseik"
+        widths={[240, 320, 480, 640, 960]}
+        sizes="(max-width: 860px) 240px, 320px"
+        loading="eager"
+      />
+    </div>
+    <div class="text">
+      <p class="date">Save the date · {t.date}</p>
+      <h1>{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="buttons">
+        <a class="button button-gold" href="#staffel">{t.hero.team}</a>
+        <a class="button button-outline" href="#programma">{t.hero.programme}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <ul class="wrap" role="list">
+    <li>{t.dateLong}</li>
+    <li>{event.venue} · {event.town}</li>
+    <li>{t.hero.strip}</li>
+  </ul>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .hero > :global(picture) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero > :global(picture)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgb(11 26 48 / 0.55) 0%,
+      rgb(11 26 48 / 0.35) 45%,
+      rgb(11 26 48 / 0.95) 100%
+    );
+  }
+
+  .bunting {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28px;
+    opacity: 0.9;
+    background-image:
+      linear-gradient(135deg, var(--blue) 25%, transparent 25%),
+      linear-gradient(225deg, var(--blue) 25%, transparent 25%);
+    background-size: 28px 28px;
+    background-repeat: repeat-x;
+  }
+
+  .content {
+    display: flex;
+    align-items: flex-end;
+    gap: 40px;
+    padding-block: 80px 72px;
+  }
+
+  .logo {
+    flex: none;
+    width: 320px;
+    filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.6));
+  }
+
+  .text {
+    flex: 1;
+    min-width: 0;
+    text-shadow: 0 2px 16px rgb(11 26 48 / 0.8);
+  }
+
+  .date {
+    margin-bottom: 12px;
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(56px, 7vw, 104px);
+    line-height: 0.95;
+    text-wrap: balance;
+    color: var(--heading);
+  }
+
+  .lead {
+    max-width: 560px;
+    margin-top: 20px;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+    text-shadow: none;
+  }
+
+  .strip {
+    background: var(--gold);
+    color: var(--navy);
+  }
+
+  .strip ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding-block: 22px;
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 920px) {
+    .strip ul {
+      font-size: 19px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .content {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+      padding-block: 56px;
+    }
+
+    .logo {
+      width: 240px;
+    }
+
+    .text {
+      flex: none;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 740px) {
+    .strip ul {
+      flex-direction: column;
+      font-size: 21px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .date {
+      font-size: 19px;
+      letter-spacing: 0.1em;
+    }
+
+    .lead {
+      font-size: 20px;
+    }
+
+    .buttons .button {
+      flex: 1 1 100%;
+    }
+  }
+</style>

@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import kuiper from '../assets/logos/kuiper-martinus.png';
+import papillon from '../assets/logos/bistro-papillon.png';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="partners" class="on-cream" aria-label={t.nav.partners}>
+  <div class="wrap columns">
+    <div>
+      <h2 class="eyebrow">{t.partners.organisers}</h2>
+      <div class="logos">
+        <div class="tile"><Image src={kuiper} alt="Kuiper Martinus" width={140} densities={[1, 2, 3]} /></div>
+        <Image src={papillon} alt="Bistro Papillon" width={180} densities={[1, 2, 3]} />
+      </div>
+    </div>
+    <div>
+      <h2 class="eyebrow">{t.partners.media}</h2>
+      <div class="logos">
+        <div class="name">LRM</div>
+        <div class="name">Coolen Media</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 56px 80px;
+    padding-block: 96px;
+  }
+
+  .on-cream h2.eyebrow {
+    margin-bottom: 24px;
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--gold-dark-small);
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .tile {
+    display: grid;
+    place-items: center;
+    width: 180px;
+    height: 180px;
+    border-radius: 22px;
+    background: var(--navy);
+  }
+
+  .name {
+    display: grid;
+    place-items: center;
+    width: 220px;
+    height: 120px;
+    border-radius: 16px;
+    background: var(--cream-deep);
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 640px) {
+    .columns {
+      padding-block: 72px;
+    }
+
+    .logos {
+      gap: 24px;
+    }
+  }
+</style>

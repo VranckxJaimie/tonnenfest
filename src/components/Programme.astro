@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import relay from '../assets/photos/relay.jpg';
+import family from '../assets/photos/family.jpg';
+import water from '../assets/photos/water.jpg';
+import singer from '../assets/photos/singer.jpg';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+
+const items = [
+  { image: relay, position: '50% 85%', ...t.programme.relay },
+  { image: family, position: 'top', ...t.programme.dressed },
+  { image: water, position: 'center', ...t.programme.dare },
+  { image: singer, position: 'top', ...t.programme.ambiance },
+];
+---
+
+<section id="programma" class="wrap section">
+  <p class="eyebrow">{t.nav.programme}</p>
+  <h2>{t.programme.title}</h2>
+  <p class="intro">{t.programme.intro}</p>
+  <div class="grid">
+    {
+      items.map(({ title, image, alt, position, text }) => (
+        <article>
+          <Picture
+            src={image}
+            alt={alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 734, 1080].filter((w) => w <= image.width)}
+            sizes="(max-width: 620px) calc(100vw - 48px), (max-width: 1200px) 50vw, 270px"
+            style={`object-position: ${position}`}
+          />
+          <div class="body">
+            <h3>{title}</h3>
+            <p class="text">{text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  article {
+    overflow: hidden;
+    border: 1px solid rgb(232 181 74 / 0.2);
+    border-radius: 18px;
+    background: var(--navy-card);
+  }
+
+  article :global(img) {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  .body {
+    padding: 22px 22px 26px;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .text {
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  /* Four across or two by two, never three and one. */
+  @media (min-width: 621px) and (max-width: 1200px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    article :global(img) {
+      height: 280px;
+    }
+  }
+</style>

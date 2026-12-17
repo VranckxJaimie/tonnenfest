@@ -1,0 +1,84 @@
+---
+import { Picture } from 'astro:assets';
+import relay from '../assets/photos/relay.jpg';
+import { socials } from '../data/site';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="volg">
+  <Picture src={relay} alt="" formats={['avif', 'webp']} widths={[640, 828, 1080]} sizes="100vw" class="backdrop" />
+  <div class="wrap content">
+    <p class="eyebrow">{t.follow.eyebrow}</p>
+    <h2>{t.follow.title}</h2>
+    <p class="text">{t.follow.text}</p>
+    <p class="text">{t.follow.news}</p>
+    <div class="buttons">
+      {socials.map(({ name, url }) => <a class="button button-gold" href={url}>{t.follow.button} {name}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    isolation: isolate;
+  }
+
+  section > :global(picture) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  section > :global(picture)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgb(11 26 48 / 0.96) 0%,
+      rgb(11 26 48 / 0.85) 50%,
+      rgb(11 26 48 / 0.35) 100%
+    );
+  }
+
+  .content {
+    padding-block: 104px;
+  }
+
+  .text {
+    max-width: 520px;
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 1.55;
+  }
+
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 860px) {
+    .content {
+      padding-block: 80px;
+    }
+
+    section > :global(picture)::after {
+      background: rgb(11 26 48 / 0.82);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .button {
+      flex: 1 1 100%;
+    }
+  }
+</style>

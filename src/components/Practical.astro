@@ -1,0 +1,76 @@
+---
+import { event } from '../data/site';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="praktisch" class="wrap section">
+  <h2>{t.nav.practical}</h2>
+  <dl>
+    <div>
+      <dt>{t.practical.when}</dt>
+      <dd>{t.dateLong}</dd>
+    </div>
+    <div>
+      <dt>{t.practical.where}</dt>
+      <dd>
+        {event.venue}<br />{event.street}<br />{event.postalCode} {event.town}
+        <a class="map" href={event.mapUrl}>{t.practical.map}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{t.practical.join}</dt>
+      <dd>{t.practical.joinText}</dd>
+    </div>
+    <div>
+      <dt>{t.practical.watch}</dt>
+      <dd>{t.practical.watchText}</dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px 20px;
+    margin: 44px 0 0;
+  }
+
+  dl > div {
+    padding-top: 18px;
+    border-top: 3px solid var(--gold);
+  }
+
+  dt {
+    margin-bottom: 6px;
+    font-family: var(--label);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .map {
+    display: block;
+    width: fit-content;
+    padding-block: 8px;
+  }
+
+  @media (min-width: 521px) and (max-width: 1000px) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

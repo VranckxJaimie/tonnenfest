@@ -1,0 +1,96 @@
+---
+import { Picture } from 'astro:assets';
+import roll from '../assets/photos/roll.jpg';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="staffel" class="on-cream">
+  <div class="wrap columns">
+    <Picture
+      src={roll}
+      alt={t.relay.alt}
+      formats={['avif', 'webp']}
+      widths={[360, 560, 720]}
+      sizes="(max-width: 860px) calc(100vw - 48px), 600px"
+    />
+    <div>
+      <p class="eyebrow">{t.relay.eyebrow}</p>
+      <h2>{t.relay.title}</h2>
+      <p class="text">{t.relay.text}</p>
+      <ol role="list">
+        {t.relay.steps.map((step) => <li>{step}</li>)}
+      </ol>
+      <a class="button button-navy" href="#volg">{t.relay.button}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 56px;
+    padding-block: 104px;
+  }
+
+  .columns :global(img) {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 24px 60px rgb(11 26 48 / 0.25);
+  }
+
+  .text {
+    margin: 20px 0 28px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted-on-cream);
+  }
+
+  ol {
+    display: grid;
+    gap: 16px;
+    counter-reset: step;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    counter-increment: step;
+  }
+
+  li::before {
+    content: counter(step);
+    flex: none;
+    width: 28px;
+    font-family: var(--display);
+    font-size: 36px;
+    line-height: 1.2;
+    color: var(--gold-dark);
+  }
+
+  .button {
+    margin-top: 36px;
+  }
+
+  @media (max-width: 860px) {
+    .columns {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding-block: 72px;
+    }
+
+    .columns :global(img) {
+      height: clamp(300px, 80vw, 520px);
+    }
+  }
+</style>

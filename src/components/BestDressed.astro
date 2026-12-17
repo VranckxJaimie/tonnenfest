@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import dames from '../assets/photos/dames.jpg';
+import kids from '../assets/photos/kids.jpg';
+import dance from '../assets/photos/dance.jpg';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+
+const tiles = [
+  { image: dames, position: '50% 20%', ...t.dressed.ladies },
+  { image: kids, position: '50% 20%', ...t.dressed.kids },
+  { image: dance, position: 'center', ...t.dressed.groups },
+];
+---
+
+<section id="schoen" class="wrap section">
+  <p class="eyebrow">{t.nav.dressed}</p>
+  <h2>{t.dressed.title}</h2>
+  <p class="intro">{t.dressed.intro}</p>
+  <div class="grid">
+    {
+      tiles.map(({ image, alt, caption, position }) => (
+        <figure>
+          <Picture
+            src={image}
+            alt={alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 734, 1080].filter((w) => w <= image.width)}
+            sizes="(max-width: 700px) max(100vw - 48px, 520px), 520px"
+            style={`object-position: ${position}`}
+          />
+          <figcaption>{caption}</figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 44px;
+  }
+
+  figure {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+  }
+
+  figure :global(img) {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 56px 20px 18px;
+    background: linear-gradient(transparent, rgb(11 26 48 / 0.9));
+    font-family: var(--label);
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 700px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

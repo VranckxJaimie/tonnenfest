@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Programme from './Programme.astro';
+import Relay from './Relay.astro';
+import BestDressed from './BestDressed.astro';
+import Videos from './Videos.astro';
+import Follow from './Follow.astro';
+import Practical from './Practical.astro';
+import Partners from './Partners.astro';
+import Footer from './Footer.astro';
+import { texts, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = texts[lang];
+---
+
+<Base lang={lang}>
+  <a class="skip-link" href="#inhoud">{t.skip}</a>
+  <Header lang={lang} />
+  <main id="inhoud">
+    <Hero t={t} />
+    <Programme t={t} />
+    <Relay t={t} />
+    <BestDressed t={t} />
+    <Videos t={t} />
+    <Follow t={t} />
+    <Practical t={t} />
+    <Partners t={t} />
+  </main>
+  <Footer t={t} />
+</Base>

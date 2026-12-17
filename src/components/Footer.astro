@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/tonnenfest-logo.png';
+import { event, socials } from '../data/site';
+import type { Texts } from '../i18n';
+
+interface Props {
+  t: Texts;
+}
+
+const { t } = Astro.props;
+---
+
+<footer>
+  <div class="wrap bar">
+    <div class="brand">
+      <Image src={logo} alt="" width={72} height={72} densities={[1, 2, 3]} />
+      <div>
+        <p class="name">{event.name}</p>
+        <p class="meta">{t.date} · {event.venue} · {event.town}</p>
+      </div>
+    </div>
+    <div class="social">
+      <p id="volg-ons">{t.followUs}</p>
+      <ul role="list" aria-labelledby="volg-ons">
+        {socials.map(({ name, url }) => <li><a href={url}>{name}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--navy-footer);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding-block: 56px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand :global(img) {
+    flex: none;
+  }
+
+  .name {
+    font-family: var(--display);
+    font-size: 30px;
+    line-height: 1.2;
+    color: var(--gold);
+  }
+
+  .meta {
+    font-size: 15px;
+    color: var(--border);
+  }
+
+  .social,
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+  }
+
+  li a {
+    display: block;
+    padding-block: 10px;
+  }
+
+  .social {
+    font-family: var(--label);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>
