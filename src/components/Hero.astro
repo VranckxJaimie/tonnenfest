@@ -23,7 +23,6 @@ const { t } = Astro.props;
     fetchpriority="high"
     class="backdrop"
   />
-  <div class="bunting" aria-hidden="true"></div>
   <div class="wrap content">
     <div class="logo">
       <Image
@@ -80,18 +79,6 @@ const { t } = Astro.props;
       rgb(11 26 48 / 0.35) 45%,
       rgb(11 26 48 / 0.95) 100%
     );
-  }
-
-  .bunting {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 28px;
-    opacity: 0.9;
-    background-image:
-      linear-gradient(135deg, var(--blue) 25%, transparent 25%),
-      linear-gradient(225deg, var(--blue) 25%, transparent 25%);
-    background-size: 28px 28px;
-    background-repeat: repeat-x;
   }
 
   .content {
